@@ -1,0 +1,11 @@
+framework module XMPPFramework {
+  umbrella header "XMPPFramework-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module XMPPFramework.Swift {
+  header "XMPPFramework-Swift.h"
+  requires objc
+}

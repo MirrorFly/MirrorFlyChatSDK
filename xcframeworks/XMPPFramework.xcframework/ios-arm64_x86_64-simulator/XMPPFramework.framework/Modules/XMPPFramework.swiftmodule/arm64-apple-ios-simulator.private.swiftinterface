@@ -1,0 +1,246 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name XMPPFramework
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import CocoaLumberjack
+import Foundation
+import KissXML
+import Swift
+@_exported import XMPPFramework
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension Foundation.Date {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func from(xmppDateString: Swift.String) -> Foundation.Date?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func from(xmppTimeString: Swift.String) -> Foundation.Date?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func from(xmppDateTimeString: Swift.String) -> Foundation.Date?
+  #endif
+  public var xmppDateString: Swift.String {
+    get
+  }
+  public var xmppTimeString: Swift.String {
+    get
+  }
+  public var xmppDateTimeString: Swift.String {
+    get
+  }
+}
+extension XMPPFramework.GCDMulticastDelegate {
+  public func invoke<T>(ofType: T.Type, _ invocation: (_ multicast: T) -> ())
+}
+extension KissXML.DDXMLElement {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func element(forName name: Swift.String) -> KissXML.XMLElement?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func element(forName name: Swift.String, xmlns: Swift.String) -> KissXML.XMLElement?
+  #endif
+}
+@objc public enum XMPPBookmarksMode : Swift.Int {
+  case privateXmlStorage
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public protocol XMPPBookmarksDelegate : ObjectiveC.NSObjectProtocol {
+  @objc optional func xmppBookmarks(_ sender: XMPPFramework.XMPPBookmarksModule, didRetrieve bookmarks: [any XMPPFramework.XMPPBookmark], responseIq: XMPPFramework.XMPPIQ)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc optional func xmppBookmarks(_ sender: XMPPFramework.XMPPBookmarksModule, didNotRetrieveBookmarks errorIq: XMPPFramework.XMPPIQ?)
+  #endif
+  @objc optional func xmppBookmarks(_ sender: XMPPFramework.XMPPBookmarksModule, didPublish bookmarks: [any XMPPFramework.XMPPBookmark], responseIq: XMPPFramework.XMPPIQ)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc optional func xmppBookmarks(_ sender: XMPPFramework.XMPPBookmarksModule, didNotPublishBookmarks errorIq: XMPPFramework.XMPPIQ?)
+  #endif
+}
+@objc public class XMPPBookmarksModule : XMPPFramework.XMPPModule {
+  @objc final public let mode: XMPPFramework.XMPPBookmarksMode
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public init(mode: XMPPFramework.XMPPBookmarksMode, dispatchQueue: Dispatch.DispatchQueue? = nil)
+  #endif
+  @discardableResult
+  @objc override dynamic public func activate(_ xmppStream: XMPPFramework.XMPPStream) -> Swift.Bool
+  @objc override dynamic public func deactivate()
+  @objc public func fetchBookmarks()
+  @objc public func publishBookmarks(_ bookmarks: [any XMPPFramework.XMPPBookmark])
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func fetchBookmarks(_ completion: @escaping (_ bookmarks: [any XMPPFramework.XMPPBookmark]?, _ responseIq: XMPPFramework.XMPPIQ?) -> (), completionQueue: Dispatch.DispatchQueue? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func fetchAndPublish(bookmarksToAdd: [any XMPPFramework.XMPPBookmark], bookmarksToRemove: [any XMPPFramework.XMPPBookmark]? = nil, completion: @escaping (_ bookmarks: [any XMPPFramework.XMPPBookmark]?, _ responseIq: XMPPFramework.XMPPIQ?) -> (), completionQueue: Dispatch.DispatchQueue? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func publishBookmarks(_ bookmarks: [any XMPPFramework.XMPPBookmark], completion: @escaping (_ success: Swift.Bool, _ responseIq: XMPPFramework.XMPPIQ?) -> (), completionQueue: Dispatch.DispatchQueue? = nil)
+  #endif
+  @objc deinit
+}
+extension XMPPFramework.XMPPBookmarksModule : XMPPFramework.XMPPStreamDelegate {
+  @objc dynamic public func xmppStream(_ sender: XMPPFramework.XMPPStream, didReceive iq: XMPPFramework.XMPPIQ) -> Swift.Bool
+}
+extension XMPPFramework.GCDMulticastDelegate : XMPPFramework.XMPPBookmarksDelegate {
+}
+extension XMPPFramework.XMPPIQ {
+  public enum IQType : Swift.String {
+    case get
+    case set
+    case result
+    case error
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var iqType: XMPPFramework.XMPPIQ.IQType? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  convenience public init(iqType: XMPPFramework.XMPPIQ.IQType, to JID: XMPPFramework.XMPPJID? = nil, elementID eid: Swift.String? = nil, child childElement: KissXML.XMLElement? = nil)
+  #endif
+}
+extension XMPPFramework.XMPPMessage {
+  public enum MessageType : Swift.String {
+    case chat
+    case error
+    case groupchat
+    case headline
+    case normal
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var messageType: XMPPFramework.XMPPMessage.MessageType? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  convenience public init(messageType: XMPPFramework.XMPPMessage.MessageType? = nil, to: XMPPFramework.XMPPJID? = nil, elementID: Swift.String? = nil, child: KissXML.XMLElement? = nil)
+  #endif
+}
+extension XMPPFramework.XMPPMessage {
+  public enum ChatState : Swift.String {
+    case active
+    case composing
+    case paused
+    case inactive
+    case gone
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var chatState: XMPPFramework.XMPPMessage.ChatState? {
+    get
+  }
+  #endif
+  public func addChatState(_ chatState: XMPPFramework.XMPPMessage.ChatState)
+}
+extension XMPPFramework.XMPPModule {
+  public var multicast: XMPPFramework.GCDMulticastDelegate {
+    get
+  }
+  public var multicastDelegate: Swift.AnyObject {
+    get
+  }
+}
+extension XMPPFramework.XMPPModule {
+  public func performBlock(async: Swift.Bool = false, _ block: @escaping () -> ())
+}
+extension XMPPFramework.XMPPPresence {
+  public enum PresenceType : Swift.String {
+    case unavailable
+    case subscribe
+    case subscribed
+    case unsubscribe
+    case unsubscribed
+    case probe
+    case error
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public enum ShowType : Swift.String {
+    case dnd
+    case xa
+    case away
+    case chat
+    public var showValue: XMPPFramework.XMPPPresenceShow {
+      get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    public init?(rawValue: Swift.String)
+    #endif
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var showType: XMPPFramework.XMPPPresence.ShowType? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var presenceType: XMPPFramework.XMPPPresence.PresenceType? {
+    get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  convenience public init(type: XMPPFramework.XMPPPresence.PresenceType? = nil, show: XMPPFramework.XMPPPresence.ShowType? = nil, status: Swift.String? = nil, to jid: XMPPFramework.XMPPJID? = nil)
+  #endif
+}
+extension XMPPFramework.XMPPPresence {
+  @objc public static let idleXmlns: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc dynamic public var idleSince: Foundation.Date? {
+    @objc get
+  }
+  #endif
+  @objc dynamic public func addIdle(since: Foundation.Date)
+  #if compiler(>=5.3) && $NonescapableTypes
+  convenience public init(type: XMPPFramework.XMPPPresence.PresenceType? = nil, show: XMPPFramework.XMPPPresence.ShowType? = nil, status: Swift.String? = nil, idle since: Foundation.Date? = nil, to jid: XMPPFramework.XMPPJID? = nil)
+  #endif
+}
+extension XMPPFramework.XMPPBookmarksMode : Swift.Equatable {}
+extension XMPPFramework.XMPPBookmarksMode : Swift.Hashable {}
+extension XMPPFramework.XMPPBookmarksMode : Swift.RawRepresentable {}
+extension XMPPFramework.XMPPIQ.IQType : Swift.Equatable {}
+extension XMPPFramework.XMPPIQ.IQType : Swift.Hashable {}
+extension XMPPFramework.XMPPIQ.IQType : Swift.RawRepresentable {}
+extension XMPPFramework.XMPPMessage.MessageType : Swift.Equatable {}
+extension XMPPFramework.XMPPMessage.MessageType : Swift.Hashable {}
+extension XMPPFramework.XMPPMessage.MessageType : Swift.RawRepresentable {}
+extension XMPPFramework.XMPPMessage.ChatState : Swift.Equatable {}
+extension XMPPFramework.XMPPMessage.ChatState : Swift.Hashable {}
+extension XMPPFramework.XMPPMessage.ChatState : Swift.RawRepresentable {}
+extension XMPPFramework.XMPPPresence.PresenceType : Swift.Equatable {}
+extension XMPPFramework.XMPPPresence.PresenceType : Swift.Hashable {}
+extension XMPPFramework.XMPPPresence.PresenceType : Swift.RawRepresentable {}
+extension XMPPFramework.XMPPPresence.ShowType : Swift.Equatable {}
+extension XMPPFramework.XMPPPresence.ShowType : Swift.Hashable {}
+extension XMPPFramework.XMPPPresence.ShowType : Swift.RawRepresentable {}
