@@ -1,4 +1,4 @@
-# MirrorFlySDK 1.0.0
+# MirrorFlySDK 1.0.1
 
 Binary Swift package of the MirrorFly chat SDK for iOS. No source code is included.
 
@@ -13,7 +13,7 @@ Binary Swift package of the MirrorFly chat SDK for iOS. No source code is includ
 2. Enter `https://github.com/MirrorFly/MirrorFlyChatSDK` and select the `MirrorFlySDK` product for your app target.
 3. `import MirrorFlySDK`
 
-MirrorFlyCallKit 2.0.2 is added automatically.
+MirrorFlyCallKit 2.0.3 is added automatically.
 
 ## Note
 
