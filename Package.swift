@@ -9,15 +9,15 @@ let package = Package(
         .library(name: "MirrorFlySDK", targets: ["MirrorFlySDK", "XMPPFramework", "KissXML", "CocoaAsyncSocket", "CocoaLumberjack", "libidn", "MirrorFlySDKDependencies"])
     ],
     dependencies: [
-        .package(url: "https://github.com/MirrorFly/Mirrorfly-iOS-callKit", exact: "2.0.2")
+        .package(url: "https://github.com/MirrorFly/Mirrorfly-iOS-callKit", exact: "2.0.3-beta.1")
     ],
     targets: [
-        .binaryTarget(name: "MirrorFlySDK", path: "xcframeworks/MirrorFlySDK.xcframework"),
-        .binaryTarget(name: "XMPPFramework", path: "xcframeworks/XMPPFramework.xcframework"),
-        .binaryTarget(name: "KissXML", path: "xcframeworks/KissXML.xcframework"),
-        .binaryTarget(name: "CocoaAsyncSocket", path: "xcframeworks/CocoaAsyncSocket.xcframework"),
-        .binaryTarget(name: "CocoaLumberjack", path: "xcframeworks/CocoaLumberjack.xcframework"),
-        .binaryTarget(name: "libidn", path: "xcframeworks/libidn.xcframework"),
+        .binaryTarget(name: "MirrorFlySDK", url: "https://github.com/MirrorFly/MirrorFlyChatSDK/releases/download/1.0.1-beta.1/MirrorFlySDK.xcframework.zip", checksum: "50f78a9c882a420aabfaeedc98e9037d36c973806a3ea2040849d4ed14b4200e"),
+        .binaryTarget(name: "XMPPFramework", url: "https://github.com/MirrorFly/MirrorFlyChatSDK/releases/download/1.0.1-beta.1/XMPPFramework.xcframework.zip", checksum: "f80562c074fc8739742613fd6e2d3a9d718fa6b0a796121a84121847dd1437a2"),
+        .binaryTarget(name: "KissXML", url: "https://github.com/MirrorFly/MirrorFlyChatSDK/releases/download/1.0.1-beta.1/KissXML.xcframework.zip", checksum: "c6872e14eb8a63f2199d87e176cdf8e67c0678408cd6166d854cf9ad6f1d69db"),
+        .binaryTarget(name: "CocoaAsyncSocket", url: "https://github.com/MirrorFly/MirrorFlyChatSDK/releases/download/1.0.1-beta.1/CocoaAsyncSocket.xcframework.zip", checksum: "e16e140ff39fc4bb9069f63cc9c325c7a65be1ae87783c0036a1a2a9069623a2"),
+        .binaryTarget(name: "CocoaLumberjack", url: "https://github.com/MirrorFly/MirrorFlyChatSDK/releases/download/1.0.1-beta.1/CocoaLumberjack.xcframework.zip", checksum: "44ce018fdb062a65c8b2a99c62976f093e1beb2c0c4a4850e244726223e9e593"),
+        .binaryTarget(name: "libidn", url: "https://github.com/MirrorFly/MirrorFlyChatSDK/releases/download/1.0.1-beta.1/libidn.xcframework.zip", checksum: "f01574f28eed5f5fa66861c6ccb580545a4e875a8525db14982a3dcf8f9a9ae3"),
         .target(
             name: "MirrorFlySDKDependencies",
             dependencies: [.product(name: "MirrorFlyCallKit", package: "Mirrorfly-iOS-callKit")])
